@@ -11,7 +11,7 @@ import {
     Switch,
 } from 'react-native';
 
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { AppBackground } from '@/src/components/AppBackground';
 import DateTimePicker, {
     DateTimePickerEvent,
 } from '@react-native-community/datetimepicker';
@@ -75,129 +75,127 @@ export default function WeekScreen() {
 
     if (loading) {
         return (
-            <SafeAreaView
-                style={styles.loadingContainer}
-                edges={['top', 'left', 'right', 'bottom']}
-            >
-                <ActivityIndicator size="large" />
-                <Text style={{ marginTop: 8 }}>Loading tasks...</Text>
-            </SafeAreaView>
+            <AppBackground>
+                <View style={styles.loadingContainer}>
+                    <ActivityIndicator size="large" />
+                    <Text style={{ marginTop: 8 }}>Loading tasks...</Text>
+                </View>
+            </AppBackground>
         );
     }
 
     return (
-        <SafeAreaView style={styles.container} edges={['top', 'left', 'right', 'bottom']}>
-            <Text style={styles.header}>This Week</Text>
+        <AppBackground>
+            <View style={styles.container}>
+                <Text style={styles.header}>This Week</Text>
 
-            <View style={styles.weekRow}>
-                {weekDays.map((day, index) => {
-                    const selected = isSameDay(day, selectedDate);
-                    return (
-                        <TouchableOpacity
-                            key={index}
-                            onPress={() => setSelectedDate(day)}
-                            style={[
-                                styles.dayBox,
-                                selected && styles.dayBoxSelected,
-                            ]}
-                        >
-                            <Text
-                                style={[
-                                    styles.dayName,
-                                    selected && styles.dayNameSelected,
-                                ]}
-                            >
-                                {dayNamesShort[day.getDay()]}
-                            </Text>
-                            <Text
-                                style={[
-                                    styles.dayNumber,
-                                    selected && styles.dayNumberSelected,
-                                ]}
-                            >
-                                {day.getDate()}
-                            </Text>
-                        </TouchableOpacity>
-                    );
-                })}
-            </View>
-
-            <View style={styles.inputRow}>
-                <TextInput
-                    value={text}
-                    onChangeText={setText}
-                    placeholder="New weekly task..."
-                    style={styles.input}
-                />
-                <Button title="Add" onPress={handleAddTask} />
-            </View>
-
-            <View style={styles.rowBetween}>
-                <TouchableOpacity onPress={() => setShowPicker(true)}>
-                    <Text style={styles.dateText}>
-                        Due: {formatShortDate(selectedDate)}
-                    </Text>
-                </TouchableOpacity>
-            </View>
-
-            <View style={styles.switchRow}>
-                <Text style={styles.switchLabel}>Also show in Month tab</Text>
-                <Switch value={rollUpToMonth} onValueChange={setRollUpToMonth} />
-            </View>
-
-            {showPicker && (
-                <DateTimePicker
-                    value={selectedDate}
-                    mode="date"
-                    onChange={handleDateChange}
-                />
-            )}
-
-            <FlatList
-                data={visibleTasks}
-                keyExtractor={item => item.id}
-                ListEmptyComponent={
-                    <Text style={styles.emptyText}>No tasks for this day. Add one above</Text>
-                }
-                renderItem={({ item }) => {
-                    const hasDueDate = !!item.dueDate;
-                    const dueText = hasDueDate
-                        ? formatShortDate(new Date(item.dueDate!))
-                        : '';
-
-                    return (
-                        <View style={styles.taskRow}>
+                <View style={styles.weekRow}>
+                    {weekDays.map((day, index) => {
+                        const selected = isSameDay(day, selectedDate);
+                        return (
                             <TouchableOpacity
-                                onPress={() => toggleTask(item.id)}
-                                style={{ flex: 1 }}
+                                key={index}
+                                onPress={() => setSelectedDate(day)}
+                                style={[
+                                    styles.dayBox,
+                                    selected && styles.dayBoxSelected,
+                                ]}
                             >
                                 <Text
                                     style={[
-                                        styles.taskText,
-                                        item.completed && styles.taskTextCompleted,
+                                        styles.dayName,
+                                        selected && styles.dayNameSelected,
                                     ]}
                                 >
-                                    {item.title}
+                                    {dayNamesShort[day.getDay()]}
                                 </Text>
-                                {hasDueDate && (
-                                    <Text style={styles.dueLabel}>Due: {dueText}</Text>
-                                )}
+                                <Text
+                                    style={[
+                                        styles.dayNumber,
+                                        selected && styles.dayNumberSelected,
+                                    ]}
+                                >
+                                    {day.getDate()}
+                                </Text>
                             </TouchableOpacity>
-                            <Button title="X" onPress={() => deleteTask(item.id)} />
-                        </View>
-                    );
-                }}
-            />
-        </SafeAreaView>
+                        );
+                    })}
+                </View>
+
+                <View style={styles.inputRow}>
+                    <TextInput
+                        value={text}
+                        onChangeText={setText}
+                        placeholder="New weekly task..."
+                        style={styles.input}
+                    />
+                    <Button title="Add" onPress={handleAddTask} />
+                </View>
+
+                <View style={styles.rowBetween}>
+                    <TouchableOpacity onPress={() => setShowPicker(true)}>
+                        <Text style={styles.dateText}>
+                            Due: {formatShortDate(selectedDate)}
+                        </Text>
+                    </TouchableOpacity>
+                </View>
+
+                <View style={styles.switchRow}>
+                    <Text style={styles.switchLabel}>Also show in Month tab</Text>
+                    <Switch value={rollUpToMonth} onValueChange={setRollUpToMonth} />
+                </View>
+
+                {showPicker && (
+                    <DateTimePicker
+                        value={selectedDate}
+                        mode="date"
+                        onChange={handleDateChange}
+                    />
+                )}
+
+                <FlatList
+                    data={visibleTasks}
+                    keyExtractor={item => item.id}
+                    ListEmptyComponent={
+                        <Text style={styles.emptyText}>No tasks for this day. Add one above</Text>
+                    }
+                    renderItem={({ item }) => {
+                        const hasDueDate = !!item.dueDate;
+                        const dueText = hasDueDate
+                            ? formatShortDate(new Date(item.dueDate!))
+                            : '';
+
+                        return (
+                            <View style={styles.taskRow}>
+                                <TouchableOpacity
+                                    onPress={() => toggleTask(item.id)}
+                                    style={{ flex: 1 }}
+                                >
+                                    <Text
+                                        style={[
+                                            styles.taskText,
+                                            item.completed && styles.taskTextCompleted,
+                                        ]}
+                                    >
+                                        {item.title}
+                                    </Text>
+                                    {hasDueDate && (
+                                        <Text style={styles.dueLabel}>Due: {dueText}</Text>
+                                    )}
+                                </TouchableOpacity>
+                                <Button title="X" onPress={() => deleteTask(item.id)} />
+                            </View>
+                        );
+                    }}
+                />
+            </View>
+        </AppBackground>
     );
 }
 
 const styles = StyleSheet.create({
     loadingContainer: {
         flex: 1,
-        paddingTop: 10,
-        paddingHorizontal: 16,
-        backgroundColor: '#f5f5f5',
         alignItems: 'center',
         justifyContent: 'center',
     },
@@ -205,13 +203,13 @@ const styles = StyleSheet.create({
         flex: 1,
         paddingTop: 10,
         paddingHorizontal: 16,
-        backgroundColor: '#f5f5f5',
     },
     header: {
         fontSize: 28,
         fontWeight: '700',
         marginBottom: 16,
-        textAlign: 'center'
+        textAlign: 'center',
+        color: 'white',
     },
     weekRow: {
         flexDirection: 'row',
@@ -269,6 +267,7 @@ const styles = StyleSheet.create({
     dateText: {
         fontSize: 14,
         fontWeight: '500',
+        color: 'white',
     },
     switchRow: {
         flexDirection: 'row',
@@ -277,6 +276,7 @@ const styles = StyleSheet.create({
     switchLabel: {
         fontSize: 14,
         marginRight: 6,
+        color: 'brown',
     },
     taskRow: {
         flexDirection: 'row',

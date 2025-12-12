@@ -10,8 +10,8 @@ import {
   ActivityIndicator,
 } from 'react-native';
 
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTasks } from '../../src/context/TaskContext';
+import { AppBackground } from '@/src/components/AppBackground';
 
 export default function Index() {
 
@@ -27,15 +27,17 @@ export default function Index() {
 
   if (loading) {
     return (
-      <SafeAreaView style={styles.loadingContainer} edges={['top', 'left', 'right', 'bottom']}>
-        <ActivityIndicator size="large" />
-        <Text style={{ marginTop: 8 }}>Loading tasks...</Text>
-      </SafeAreaView>
+      <AppBackground>
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" />
+          <Text style={{ marginTop: 8 }}>Loading tasks...</Text>
+        </View>
+      </AppBackground>
     );
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'left', 'right', 'bottom']}>
+    <AppBackground>
       <Text style={styles.header}>Today&apos;s Tasks</Text>
 
       <View style={styles.inputRow}>
@@ -73,16 +75,13 @@ export default function Index() {
           </View>
         )}
       />
-    </SafeAreaView>
+    </AppBackground>
   );
 }
 
 const styles = StyleSheet.create({
   loadingContainer: {
     flex: 1,
-    paddingTop: 10,
-    paddingHorizontal: 16,
-    backgroundColor: '#f5f5f5',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -90,13 +89,13 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingTop: 40,
     paddingHorizontal: 16,
-    backgroundColor: '#f5f5f5',
   },
   header: {
     fontSize: 28,
     fontWeight: '700',
     marginBottom: 16,
     textAlign: 'center',
+    color: 'white',
   },
   inputRow: {
     flexDirection: 'row',
@@ -119,6 +118,7 @@ const styles = StyleSheet.create({
   },
   taskText: {
     fontSize: 16,
+    color: 'white',
   },
   taskTextCompleted: {
     textDecorationLine: 'line-through',
