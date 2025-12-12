@@ -288,7 +288,7 @@ const styles = StyleSheet.create({
     },
     dayNumber: {
         fontSize: 14,
-        color: 'brown',
+        color: 'white',
     },
     dayNumberSelected: {
         color: 'blue',
@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
     dateText: {
         fontSize: 14,
         fontWeight: '500',
-        color: 'brown',
+        color: 'white',
     },
     switchRow: {
         flexDirection: 'row',
@@ -335,6 +335,7 @@ const styles = StyleSheet.create({
     },
     taskText: {
         fontSize: 16,
+        color: 'white',
     },
     taskTextCompleted: {
         textDecorationLine: 'line-through',

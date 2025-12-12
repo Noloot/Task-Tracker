@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
     switchLabel: {
         fontSize: 14,
         marginRight: 6,
-        color: 'brown',
+        color: 'white',
     },
     taskRow: {
         flexDirection: 'row',
@@ -285,6 +285,7 @@ const styles = StyleSheet.create({
     },
     taskText: {
         fontSize: 16,
+        color: 'white',
     },
     taskTextCompleted: {
         textDecorationLine: 'line-through',
